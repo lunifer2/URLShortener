@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Create/Edit Short URL{% endblock %}
+{% block content %}
+<div class="col-md-6 offset-md-3">
+  <h2>{% if form.instance.pk %}Edit{% else %}Create{% endif %} Short URL</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'short_list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
